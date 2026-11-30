@@ -1422,11 +1422,11 @@
         },
         {
           "name": "constant.numeric.migoto",
-          "match": "(?i)\\b\\d+(\\.\\d+(e[-+]\\d+)?)?\\b"
+          "match": "(?i)\\b\\d+(\\.\\d*)?(e[-+]?\\d+)?(?!\\w)"
         },
         {
           "name": "constant.numeric.migoto",
-          "match": "\\b\\.\\d+\\b"
+          "match": "(?i)\\.\\d+(e[-+]?\\d+)?\\b"
         },
         {
           "name": "constant.numeric.migoto",
