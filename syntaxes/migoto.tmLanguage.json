@@ -1079,7 +1079,7 @@
         },
         {
           "name": "constant.language.runtime-parameter.migoto",
-          "match": "(?xi)\n\\b(\n  (?:rt|res|window)_(?:width|height) | (?:vertex|index|instance)_count | first_(?:vertex|index|instance) |\n  thread_group_count_[xyz] | indirect_offset | draw_type | cursor_(?: showing | (?:screen_|window_|hotspot_)?[xy] ) |\n  time | hunting | sli | frame_analysis | effective_dpi | (?:raw_|eye_)?separation | convergence |\n  stereo_(?:active|available) | scissor_(?:left|top|right|bottom) |\n  (?:frame|dispatch|draw)_number | frame_time | fps\n)\\b"
+          "match": "(?xi)\n\\b(\n  (?:rt|res|window)_(?:width|height) | (?:vertex|index|instance)_count | first_(?:vertex|index|instance) |\n  thread_group_count_[xyz] | indirect_offset | draw_type | cursor_(?: showing | (?:screen_|window_|hotspot_)?[xy] ) |\n  time | hunting | sli | frame_analysis | effective_dpi | (?:raw_|eye_)?separation | convergence |\n  stereo_(?:active|available) | scissor_(?:left|top|right|bottom) |\n  (?:frame|dispatch|draw)_number | frame_time | fps | resource_filter\n)\\b"
         },
         {
           "include": "#function-call"
@@ -1276,7 +1276,7 @@
     },
     "custom-resource": {
       "name": "meta.variable.custom-resource",
-      "match": "(?i)\\b(Resource)(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?([^-/&!>|<( )$=,\\[\\]\\r\\n]+)(?!\\\\)",
+      "match": "(?i)\\b(Resource)(?!_filter\\b)(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?([^-/&!>|<( )$=,\\[\\]\\r\\n]+)(?!\\\\)",
       "captures": {
         "1": {
           "name": "entity.name.tag.migoto"
