@@ -575,28 +575,27 @@
     },
     "global-declaration": {
       "name": "meta.statement.declaration.global.migoto",
-      "match": "(?xi)\n^[ \\t]*\n(?:(persist|locked)\\s+)?\n(global)\\s+\n(?:(persist|locked)\\s+)?\n(\\$\\w+)\\b\n\\s*\n(?:\n  (=) \\s* # assignment operator, surrounded by optional whitespace\n  ([^\\r\\n]+)\n)? # Assignment operator and RHS-value are optional, e.g. `global $variable` on a line by itself\n\\s*\n(?:$|\\n)",
+      "match": "(?xi)\n^[ \\t]*\n((?:(?:persist|locked)\\s+)*global\\s+(?:(?:persist|locked)\\s+)*)\n(\\$\\w+)\\b\n\\s*\n(?:\n  (=) \\s* # assignment operator, surrounded by optional whitespace\n  ([^\\r\\n]+)\n)? # Assignment operator and RHS-value are optional, e.g. `global $variable` on a line by itself\n\\s*\n(?:$|\\n)",
       "captures": {
         "1": {
-          "name": "storage.modifier.migoto"
+          "patterns": [
+            {
+              "name": "storage.modifier.migoto",
+              "match": "(?i)\\b(?:global|persist|locked)\\b"
+            }
+          ]
         },
         "2": {
-          "name": "storage.modifier.migoto"
-        },
-        "3": {
-          "name": "storage.modifier.migoto"
-        },
-        "4": {
           "patterns": [
             {
               "include": "#named-variable"
             }
           ]
         },
-        "5": {
+        "3": {
           "name": "keyword.operator.assignment.migoto"
         },
-        "6": {
+        "4": {
           "patterns": [
             {
               "include": "#static-operational-expression"
