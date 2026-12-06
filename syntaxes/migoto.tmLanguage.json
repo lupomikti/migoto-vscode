@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/tmlanguage.json",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "scopeName": "source.migoto",
   "name": "migoto",
   "fileTypes": [
@@ -331,7 +331,7 @@
     },
     "setting-section": {
       "name": "meta.section.settings.migoto",
-      "begin": "(?xi)(?:\n^[ \\t]*\n  (\\[) # capture group 1, opening bracket\n  [ \\t]*\n  (\n    Hunting|Input|Logging|System|Device|Stereo|\n    Rendering|Profile|ConvergenceMap|Loader|\n    (?:Resource|Key|Preset).+|Include.*\n  ) # capture group 2, section header\n  [ \\t]*\n  (\\]) # capture group 3, closing bracket\n[ \\t]*$\n)",
+      "begin": "(?xi)(?:\n^[ \\t]*\n  (\\[) # capture group 1, opening bracket\n  [ \\t]*\n  (\n    Hunting|Input|Logging|System|Device|Stereo|\n    Rendering|Profile|ConvergenceMap|Loader|\n    (?:Resource|Filter|Key|Preset).+|Include.*\n  ) # capture group 2, section header\n  [ \\t]*\n  (\\]) # capture group 3, closing bracket\n[ \\t]*$\n)",
       "end": "(?i)(?=^[ \\t]*\\[.+\\][ \\t]*$|\\z)",
       "beginCaptures": {
         "1": {
@@ -397,7 +397,7 @@
       "patterns": [
         {
           "name": "meta.statement.setting.migoto",
-          "match": "(?xi)\n^[ \\t]*\n(?!\\b(?:\n  key|back|hash|[vhdgpc]s|(?:blend|alpha)(?:\\[\\d+\\])?|\n  (?:override|cache|storage)_directory|include(?:_recursive)?|exclude_recursive|\n  (?:done_|toggle_)hunting|next_marking_mode|mark_snapshot|\n  (?:previous|next|mark)_(?:pixel|vertex|compute|geometry|domain|hull)shader|\n  (?:previous|next|mark)_(?:index|vertex)buffer|(?:previous|next)_(?:index|vertex)buffer_slot|\n  (?:previous|next|mark)_rendertarget|\n  take_screenshot|reload_fixes|(?:reload|wipe_user)_config|show_original|\n  monitor_performance|freeze_performance_monitor|tune[123]_(?:up|down)|\n  analyse_frame|toggle_full_screen|force_full_screen_on_key|toggle_input|\n  run|checktextureoverride|(?:exclude_)?preset|handling|clear|special|dump|store|reset_per_frame_limits|direct_mode_eye|\n  draw(?:indexed|instanced|indexedinstanced|instancedindirect|indexedinstancedindirect)?|dispatch(?:indirect)?|\n  vb\\d|ib|(?:[rf]_)?bb|s?o\\d|od|\n  (?<!$)[xyzw]\\d{0,3}|\n  this|(?:ini|stereo)params|cursor_(?:mask|color)|\n  (?:Resource|Pool).+\n)\\b)        # ^ exclusions to resolve conflicts or handle special cases\n([\\w\\[\\]]+) # a word-like that is not in the preceding list and includes brackets for blend[N]/blend_factor[N] keys\n\\s* (=) \\s* # kvp separator surrounded by optional whitespace\n([^\\r\\n]+)  # match anything on the right-hand-side\n(?:$|\\n)",
+          "match": "(?xi)\n^[ \\t]*\n(?!\\b(?:\n  key|back|(?:match_d?)?hash|[vhdgpc]s|(?:blend|alpha)(?:\\[\\d+\\])?|\n  (?:override|cache|storage)_directory|include(?:_recursive)?|exclude_recursive|\n  (?:done_|toggle_)hunting|next_marking_mode|mark_snapshot|\n  (?:previous|next|mark)_(?:pixel|vertex|compute|geometry|domain|hull)shader|\n  (?:previous|next|mark)_(?:index|vertex)buffer|(?:previous|next)_(?:index|vertex)buffer_slot|\n  (?:previous|next|mark)_rendertarget|\n  take_screenshot|reload_fixes|(?:reload|wipe_user)_config|show_original|\n  monitor_performance|freeze_performance_monitor|tune[123]_(?:up|down)|\n  analyse_frame|toggle_full_screen|force_full_screen_on_key|toggle_input|\n  run|checktextureoverride|(?:exclude_)?preset|handling|clear|special|dump|store|reset_per_frame_limits|direct_mode_eye|\n  draw(?:indexed|instanced|indexedinstanced|instancedindirect|indexedinstancedindirect)?|dispatch(?:indirect)?|\n  vb\\d|ib|(?:[rf]_)?bb|s?o\\d|od|\n  (?<!$)[xyzw]\\d{0,3}|\n  this|(?:ini|stereo)params|cursor_(?:mask|color)|\n  (?:Resource|Filter|Pool).+\n)\\b)        # ^ exclusions to resolve conflicts or handle special cases\n([\\w\\[\\]]+) # a word-like that is not in the preceding list and includes brackets for blend[N]/blend_factor[N] keys\n\\s* (=) \\s* # kvp separator surrounded by optional whitespace\n([^\\r\\n]+)  # match anything on the right-hand-side\n(?:$|\\n)",
           "captures": {
             "1": {
               "patterns": [
@@ -438,7 +438,7 @@
         },
         {
           "name": "meta.statement.setting.migoto",
-          "match": "(?xi)\n^[ \\t]*\n\\b(hash)\\b\n\\s* (=) \\s*\n(?:[a-z0-9]+)\n[ \\t]*\n(?:$|\\n)",
+          "match": "(?xi)\n^[ \\t]*\n\\b((?:match_d?)?hash)\\b\n\\s* (=) \\s*\n(?:[a-z0-9]+)\n[ \\t]*\n(?:$|\\n)",
           "captures": {
             "1": {
               "name": "meta.keyword.hash.key keyword.other.migoto"
@@ -575,7 +575,7 @@
     },
     "global-declaration": {
       "name": "meta.statement.declaration.global.migoto",
-      "match": "(?xi)\n^[ \\t]*\n(?:(persist|locked)\\s+)?\n(global)\\s+\n(?:(persist|locked)\\s+)?\n(\\$\\w+)\\b\n\\s*\n(?:\n  (=) \\s* # assignment operator, surrounded by optional whitespace\n  ([^\\r\\n]+)\n)? # Assignment operator and RHS-value are optional, e.g. `global $variable` on a line by itself\n\\s*\n(?:$|\\n)",
+      "match": "(?xi)\n^[ \\t]*\n(?:(persist|locked)\\s+)*\n(global)\\s+\n(?:(persist|locked)\\s+)*\n(\\$\\w+)\\b\n\\s*\n(?:\n  (=) \\s* # assignment operator, surrounded by optional whitespace\n  ([^\\r\\n]+)\n)? # Assignment operator and RHS-value are optional, e.g. `global $variable` on a line by itself\n\\s*\n(?:$|\\n)",
       "captures": {
         "1": {
           "name": "storage.modifier.migoto"
@@ -733,7 +733,7 @@
         },
         {
           "name": "meta.statement.assignment.migoto",
-          "match": "(?xi)\n^[ \\t]* # optional leading whitespace\n(?:(pre|post)\\s+)? # pre and post modifiers, optional\n\\b(\n  [vgdhpcsturfibo\\-\\d_]+\\b |\n  this\\b | (?:ini|stereo)params\\b | cursor_(?:mask|color)\\b |\n  (?: Resource | Pool ) [^=\\r\\n]+\n)   # a resource operand\n\\s*\n(=(?!=)) # assignment operator, surrounded by optional whitespace\n\\s*\n([^\\r\\n]+) # resource usage expression\n(?:$|\\n)",
+          "match": "(?xi)\n^[ \\t]* # optional leading whitespace\n(?:(pre|post)\\s+)? # pre and post modifiers, optional\n\\b(\n  [vgdhpcsturfibo\\-\\d_]+\\b | [vgdhpc]s-(?:[tu]|cb)\\[[^=\\r\\n]+\\] |\n  this\\b | (?:ini|stereo)params\\b | cursor_(?:mask|color)\\b |\n  (?: Resource | Filter | Pool ) [^=\\r\\n]+\n)   # a resource operand\n\\s*\n(=(?!=)) # assignment operator, surrounded by optional whitespace\n\\s*\n([^\\r\\n]+) # resource usage expression\n(?:$|\\n)",
           "captures": {
             "1": {
               "name": "meta.command-list.priority keyword.control.directive.migoto"
@@ -745,6 +745,9 @@
                 },
                 {
                   "include": "#resource-pool"
+                },
+                {
+                  "include": "#resource-filter"
                 }
               ]
             },
@@ -931,6 +934,9 @@
         },
         {
           "include": "#resource-pool"
+        },
+        {
+          "include": "#resource-filter"
         }
       ]
     },
@@ -1023,6 +1029,21 @@
     "resource": {
       "patterns": [
         {
+          "match": "(?xi) \\b ( [pc]s-u | [vhdgpc]s-(?:t|cb) ) ( \\[ [^\\[\\]\\r\\n]+ \\] )",
+          "captures": {
+            "1": {
+              "name": "variable.language.indexed-slot.migoto"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#indexing-expression"
+                }
+              ]
+            }
+          }
+        },
+        {
           "name": "variable.language.buffer.migoto",
           "match": "(?i)\\b(?:[vhdgpc]s-cb\\d{1,2}|vb\\d|ib|(?:[rf]_)?bb)\\b"
         },
@@ -1071,6 +1092,9 @@
           "include": "#resource-pool"
         },
         {
+          "include": "#resource-filter"
+        },
+        {
           "include": "#shader-identifier"
         },
         {
@@ -1079,7 +1103,7 @@
         },
         {
           "name": "constant.language.runtime-parameter.migoto",
-          "match": "(?xi)\n\\b(\n  (?:rt|res|window)_(?:width|height) | (?:vertex|index|instance)_count | first_(?:vertex|index|instance) |\n  thread_group_count_[xyz] | indirect_offset | draw_type | cursor_(?: showing | (?:screen_|window_|hotspot_)?[xy] ) |\n  time | hunting | sli | frame_analysis | effective_dpi | (?:raw_|eye_)?separation | convergence |\n  stereo_(?:active|available) | scissor_(?:left|top|right|bottom) |\n  (?:frame|dispatch|draw)_number | frame_time | fps\n)\\b"
+          "match": "(?xi)\n\\b(\n  (?:rt|res|window)_(?:width|height) | (?:vertex|index|instance)_count | first_(?:vertex|index|instance) |\n  thread_group_count_[xyz] | indirect_offset | draw_type | cursor_(?: showing | (?:screen_|window_|hotspot_)?[xy] ) |\n  time | hunting | sli | frame_analysis | effective_dpi | (?:raw_|eye_)?separation | convergence |\n  stereo_(?:active|available) | scissor_(?:left|top|right|bottom) |\n  (?:frame|dispatch|draw)_number | frame_time | fps | resource_filter\n)\\b"
         },
         {
           "include": "#function-call"
@@ -1113,6 +1137,32 @@
     "shader-identifier": {
       "name": "variable.language.shader-identifier.migoto",
       "match": "(?i)\\b([vhdgpc]s)\\b"
+    },
+    "indexing-expression": {
+      "name": "meta.expression.indexing",
+      "match": "(?i)(\\[)([^\\[\\]\\r\\n]+)(\\])",
+      "captures": {
+        "1": {
+          "name": "punctuation.bracket.begin.migoto"
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": ":",
+              "name": "punctuation.separator.range.migoto"
+            },
+            {
+              "include": "#resource-filter"
+            },
+            {
+              "include": "#static-operational-expression"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.bracket.end.migoto"
+        }
+      }
     },
     "property-access-expression": {
       "name": "meta.expression.property-access",
@@ -1161,6 +1211,10 @@
       },
       "patterns": [
         {
+          "match": ",",
+          "name": "punctuation.separator.comma.migoto"
+        },
+        {
           "include": "#hlsl-semantic"
         },
         {
@@ -1186,13 +1240,17 @@
       },
       "patterns": [
         {
+          "match": ",",
+          "name": "punctuation.separator.comma.migoto"
+        },
+        {
           "include": "#operational-expression"
         }
       ]
     },
     "named-variable": {
       "name": "meta.variable.named",
-      "match": "(?xi)\n(\\$)\n(?! Pool\n  (?:\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n  (?: [^-/&!>|<( )$=,\\[\\]\\r\\n]+ )\n  (?: \\[ [^\\r\\n\\[\\]]+ \\] )\n)\n(?:\n  ([a-z_]\\w+|[a-z]) |\n  (\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\) ([a-z_]\\w+|[a-z_])\n)",
+      "match": "(?xi)\n(\\$)\n(?! Pool\n  (?:\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n  (?: (?:[^-/&!>|<( )=,\\[\\]\\r\\n]|-(?!>))+ )\n  (?: \\[ [^\\r\\n\\[\\]]+ \\] )\n)\n(?:\n  ([a-z_]\\w+|[a-z]) |\n  (\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\) ([a-z_]\\w+|[a-z_])\n)",
       "captures": {
         "1": {
           "name": "punctuation.definition.variable.migoto"
@@ -1214,7 +1272,7 @@
     },
     "pooled-variable": {
       "name": "meta.variable.pooled",
-      "match": "(?xi)\n(\\$)\n( Pool\n  (?:\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n  (?: [^-/&!>|<( )$=,\\[\\]\\r\\n]+ )\n  (?: \\[ [^\\r\\n\\[\\]]+ \\] )\n)(?!\\\\)",
+      "match": "(?xi)\n(\\$)\n( Pool\n  (?:\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n  (?: (?:[^-/&!>|<( )=,\\[\\]\\r\\n]|-(?!>))+ )\n  (?: \\[ [^\\r\\n\\[\\]]+ \\] )\n)(?!\\\\)",
       "captures": {
         "1": {
           "name": "punctuation.definition.variable.migoto"
@@ -1276,7 +1334,30 @@
     },
     "custom-resource": {
       "name": "meta.variable.custom-resource",
-      "match": "(?i)\\b(Resource)(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?([^-/&!>|<( )$=,\\[\\]\\r\\n]+)(?!\\\\)",
+      "match": "(?i)\\b(Resource)(?!_filter\\b)(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?((?:[^-/&!>|<( )=,\\[\\]\\r\\n]|-(?!>))+)(?!\\\\)",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.migoto"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#namespace"
+            }
+          ]
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#resource-identifier"
+            }
+          ]
+        }
+      }
+    },
+    "resource-filter": {
+      "name": "meta.variable.resource-filter",
+      "match": "(?xi)\\b\n(Filter)\n(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n((?:[^-/&!>|<( )$=,\\[\\]\\r\\n]|-(?!>))+)\n(?!\\\\)",
       "captures": {
         "1": {
           "name": "entity.name.tag.migoto"
@@ -1299,7 +1380,7 @@
     },
     "resource-pool": {
       "name": "meta.variable.resource-pool",
-      "match": "(?xi)\\b\n(Pool)\n(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n([^-/&!>|<( )$=,\\[\\]\\r\\n]+)\n(?!\\\\)",
+      "match": "(?xi)\\b\n(Pool)\n(\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)?\n((?:[^-/&!>|<( )$=,\\[\\]\\r\\n]|-(?!>))+)\n(?!\\\\)",
       "captures": {
         "1": {
           "name": "entity.name.tag.migoto"
@@ -1322,7 +1403,7 @@
     },
     "indexed-pool": {
       "name": "meta.variable.indexed-pool",
-      "match": "(?xi)\\b\n( Pool (?:\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)? (?: [^-/&!>|<( )$=,\\[\\]\\r\\n]+ ) )\n( \\[ [^\\[\\]\\r\\n]+ \\] )\n(?!\\\\)",
+      "match": "(?xi)\\b\n( Pool (?:\\\\[^\\\\=$\\r\\n]+(?:\\\\[\\w.]+)*\\\\)? (?: (?:[^-/&!>|<( )=,\\[\\]\\r\\n]|-(?!>))+ ) )\n( \\[ [^\\[\\]\\r\\n]+ \\] )\n(?!\\\\)",
       "captures": {
         "1": {
           "patterns": [
@@ -1334,23 +1415,7 @@
         "2": {
           "patterns": [
             {
-              "name": "meta.expression.indexing",
-              "match": "(?i)(\\[)([^\\[\\]\\r\\n]+)(\\])",
-              "captures": {
-                "1": {
-                  "name": "punctuation.bracket.begin.migoto"
-                },
-                "2": {
-                  "patterns": [
-                    {
-                      "include": "#static-operational-expression"
-                    }
-                  ]
-                },
-                "3": {
-                  "name": "punctuation.bracket.end.migoto"
-                }
-              }
+              "include": "#indexing-expression"
             }
           ]
         }
@@ -1383,7 +1448,7 @@
     },
     "resource-identifier": {
       "name": "entity.name.class.migoto",
-      "match": "[^-/&!>|<( )$=,\\[\\]\\r\\n]+"
+      "match": "(?:[^-/&!>|<( )=,\\[\\]\\r\\n]|-(?!>))+"
     },
     "ini-parameter": {
       "name": "variable.parameter.migoto",
@@ -1422,11 +1487,11 @@
         },
         {
           "name": "constant.numeric.migoto",
-          "match": "(?i)\\b\\d+(\\.\\d+(e[-+]\\d+)?)?\\b"
+          "match": "(?i)\\b\\d+(?:\\.\\d*)?(?:e[-+]?\\d+)?(?!\\w)"
         },
         {
           "name": "constant.numeric.migoto",
-          "match": "\\b\\.\\d+\\b"
+          "match": "(?i)\\.\\d+(?:e[-+]?\\d+)?\\b"
         },
         {
           "name": "constant.numeric.migoto",

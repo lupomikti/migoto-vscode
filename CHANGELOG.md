@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v0.14.0
+
+Date: 2026-12-06
+
+### Fixed
+- Fixed an issue where the number and order of `persist` and `locked` keywords in a
+  global declaration were frozen
+- Fixed highlighting for exponent only and trailing dot float number forms
+- Fixed a long standing issue with resource identifiers not being able to have hyphens
+  in them due to conflict with the subtraction operator
+- Fixed the same issue for allowing `$` in resource identifiers
+- Fixed commas in argument lists of function/method calls not being highlighted
+
+### Added
+- Added support for slot range syntax, e.g. `ps-t[0:5]`
+- Added `resource_filter` as a new runtime parameter
+- Added support for the new `Filter` section of XXMI
+
+### Changed
+
+**Full Changelog**: https://github.com/lupomikti/migoto-vscode/compare/v0.13.1...v0.14.0
+
 ## v0.13.1
 
 Date: 2026-10-30
