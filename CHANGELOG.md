@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+### Added
+- Added support for `RestoreInitialTextures` and `SnapshotInitialTextures` builtin
+  XXMI targets for the `run = ` instruction
+
+### Changed
+- Changed the highlighting scope for `Key` and `Preset` sections to that of a class
+
 ## v0.14.0
 
 Date: 2026-12-06

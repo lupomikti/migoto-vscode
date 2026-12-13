@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.schemastore.org/tmlanguage.json",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "scopeName": "source.migoto",
   "name": "migoto",
   "fileTypes": [
@@ -331,7 +331,7 @@
     },
     "setting-section": {
       "name": "meta.section.settings.migoto",
-      "begin": "(?xi)(?:\n^[ \\t]*\n  (\\[) # capture group 1, opening bracket\n  [ \\t]*\n  (\n    Hunting|Input|Logging|System|Device|Stereo|\n    Rendering|Profile|ConvergenceMap|Loader|\n    (?:Resource|Filter|Key|Preset).+|Include.*\n  ) # capture group 2, section header\n  [ \\t]*\n  (\\]) # capture group 3, closing bracket\n[ \\t]*$\n)",
+      "begin": "(?xi)(?:\n^[ \\t]*\n  (\\[) # capture group 1, opening bracket\n  [ \\t]*\n  (\n    Hunting|Input|Logging|System|Device|Stereo|\n    Rendering|Profile|ConvergenceMap|Loader|\n    (?:Resource|Filter).+|Include.*\n  ) # capture group 2, section header\n  [ \\t]*\n  (\\]) # capture group 3, closing bracket\n[ \\t]*$\n)",
       "end": "(?i)(?=^[ \\t]*\\[.+\\][ \\t]*$|\\z)",
       "beginCaptures": {
         "1": {
@@ -352,7 +352,7 @@
     },
     "commandlist-section": {
       "name": "meta.section.commandlists.migoto",
-      "begin": "(?xi)(?:\n^[ \\t]*\n  (\\[) # capture group 1, opening bracket\n  [ \\t]*\n  (?:\n    ( Clear(?:RenderTarget|DepthStencil)View |\n      ClearUnorderedAccessView(?:Uint|Float) |\n      (?: TextureOverride | ShaderOverride ).+ ) |\n    ( Present | (?:BuiltIn)?(?:CustomShader|CommandList).+ ) |\n    ( Constants )\n  )    # capture group 2, 3, & 4 section header\n  [ \\t]*\n  (\\]) # capture group 5, closing bracket\n[ \\t]*$\n)",
+      "begin": "(?xi)(?:\n^[ \\t]*\n  (\\[) # capture group 1, opening bracket\n  [ \\t]*\n  (?:\n    ( Clear(?:RenderTarget|DepthStencil)View |\n      ClearUnorderedAccessView(?:Uint|Float) |\n      (?: TextureOverride | ShaderOverride | Key | Preset ).+ ) |\n    ( Present | (?:BuiltIn)?(?:CustomShader|CommandList).+ ) |\n    ( Constants )\n  )    # capture group 2, 3, & 4 section header\n  [ \\t]*\n  (\\]) # capture group 5, closing bracket\n[ \\t]*$\n)",
       "end": "(?i)(?=^[ \\t]*\\[.+\\][ \\t]*$|\\z)",
       "beginCaptures": {
         "1": {
@@ -788,6 +788,10 @@
                   "patterns": [
                     {
                       "include": "#operational-expression"
+                    },
+                    {
+                      "name": "support.function.builtin.migoto",
+                      "match": "(?i)\\b(?:Snapshot|Restore)InitialTextures\\b"
                     },
                     {
                       "include": "#callable-commandlist"
